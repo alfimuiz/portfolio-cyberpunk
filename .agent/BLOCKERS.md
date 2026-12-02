@@ -1,23 +1,23 @@
 # BLOCKERS
 
-## Menunggu jawaban user (dikirim di Fase 0, 2026-12-03)
+## Jawab user (Fase 0, 2026-12-03)
 
-Semua pertanyaan berikut dikirim dalam satu pesan ke user. Jawaban yang sudah masuk ditandai `✅`.
+- ✅ Palet & tipografi DESIGN.md dipakai apa adanya (cyan `#22c8ff` + merah `#ff2742`, Chakra Petch / JetBrains Mono / Noto Sans JP).
+- ✅ Kata preloader default: word `ポートフォリオ`, label `portfolio`, caption `open`, kicker `アルフィ / alfi-os`.
+- ✅ Hosting: **Vercel** (deploy hanya bila user meminta; tanpa `git push`).
+- ⏭️ Data konten (nama, bio, proyek, kontak, skill) — user memilih "Skip dulu".
 
-### Data konten — `TODO(user)`
+## TODO(user) — masih menunggu
+
 - [ ] Nama panggilan + nama lengkap
 - [ ] Tagline satu kalimat
 - [ ] Bio singkat (2–3 kalimat)
-- [ ] 3–5 proyek: judul, deskripsi, stack, link repo/demo, screenshot
-- [ ] Kandidat proyek: **SIMMAGANG** (Sistem Informasi Magang) — konfirmasi dulu sebelum dipakai
-- [ ] Daftar skill (nama + level/kelompok)
+- [ ] 3–5 proyek: judul, deskripsi, stack, link repo/demo, screenshot — termasuk konfirmasi apakah **SIMMAGANG** (Sistem Informasi Magang) dipakai
+- [ ] Daftar skill (nama + kelompok/level)
 - [ ] Kontak: email, GitHub, LinkedIn
 - [ ] Link CV (file lokal di `public/` atau URL)
-- [ ] Preferensi hosting (Vercel / Netlify / hosting kampus / belum)
 
-### Keputusan tema — `TODO(user)`
-- [ ] Boleh kata katakana preloader diganti? (default: `ポートフォリオ`, label `portfolio`, kicker `アルフィ / alfi-os`)
-- [ ] Konfirmasi palet DESIGN.md dipakai apa adanya
+**Perilaku sampai data masuk:** teks placeholder di `content/site-content.ts` ditandai `TODO(user)` per item dan terdaftar di sini. Tidak ada lorem ipsum dan tidak ada data karangan (nama orang, email, repo, URL proyek) — string data yang belum ada dibiarkan kosong dan ditampilkan sebagai "belum diisi" di UI, bukan diisi tebakan.
 
 ## Hambatan teknis
 

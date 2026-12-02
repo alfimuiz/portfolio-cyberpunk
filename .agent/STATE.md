@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 0 — Preflight, memori, dan data konten
-- **Waktu update terakhir:** 2026-12-03 04:40 SEAST
+- **Fase aktif:** Fase 0 — Preflight, memori, dan data konten (selesai; konten menunggu user)
+- **Waktu update terakhir:** 2026-12-03 04:45 SEAST
 
 ## Checklist per fase
 
@@ -13,7 +13,13 @@
 - [x] `.gitignore` dibuat (`.env*`, `API_KEY_21ST.txt`, `node_modules/`, `.next/`)
 - [x] `API_KEY_21ST` dipindah ke `.env.local` (tidak di-track git)
 - [x] `git init` + commit awal
-- [ ] Data konten lengkap dari user (menunggu jawaban user)
+- [ ] Data konten lengkap dari user — user menjawab "Skip dulu" (2026-12-03); palet ✅, kata preloader ✅, hosting Vercel ✅
+
+### Jawaban user (Fase 0)
+- Palet & tipografi: DESIGN.md apa adanya ✅
+- Kata preloader: `ポートフォリオ` / `portfolio` / `アルフィ / alfi-os` ✅
+- Hosting: Vercel (deploy hanya bila diminta, tanpa `git push`) ✅
+- Data konten: skip dulu → isi `content/site-content.ts` pakai placeholder `TODO(user)`, tanpa data karangan
 
 ### Fase 1 — Scaffold
 - [ ] `create-next-app` (TS, Tailwind, ESLint, App Router, alias `@/*`)
@@ -49,7 +55,7 @@
 
 ## Status git
 
-- Repo: `C:/Users/AlfiMuiz/portfolio-cyberpunk` (`git init` dijalankan di Fase 0)
+- Repo: `C:/Users/AlfiMuiz/portfolio-cyberpunk` (`git init` di Fase 0)
 - Branch: `main`
-- Commit: lihat `git log --oneline`
+- Commit terakhir: `552fe34 phase-0: preflight, project memory, env setup`
 - Tidak ada `git push` tanpa permintaan user.
