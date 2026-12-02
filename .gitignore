@@ -1,0 +1,9 @@
+.env*
+API_KEY_21ST.txt
+node_modules/
+.next/
+out/
+build/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
