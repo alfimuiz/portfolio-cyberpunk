@@ -34,3 +34,12 @@
 - `app/layout.tsx`: `lang` `en` → `id`.
 - Verifikasi: `npm run build` sukses (route `/` statis, TS check lolos), `npm run lint` exit 0, `npm run dev` → HTTP 200 di `http://localhost:3000/` (dev server dimatikan setelah cek).
 - Secret: `grep` nilai key penuh pada file ter-stage → tidak ditemukan.
+
+## 2026-12-03 05:20–05:32 SEAST — Fase 2: fondasi desain
+- `lib/theme.ts`: token `THEME`, `FONT_STACKS`, `RADII`, `SPACING` identik YAML DESIGN.md.
+- `app/fonts.ts` + `app/layout.tsx`: `Chakra_Petch` (400/500/600/700), `JetBrains_Mono` (400/500), `Noto_Sans_JP` (700, `preload: false` karena 124 slice unicode-range) via `next/font/google`; metadata `id_ID` + OG.
+- `app/globals.css`: blok `:root`/`.dark` shadcn ditimpa token tema (hanya mode gelap, radius ≤4px), ditambah utilitas `hud-label`, `glow-primary`, `glow-accent`, `glow-panel`, `scanlines-overlay`, `hud-corners`, `haze-layer`, `grid-layer`, dan blok `prefers-reduced-motion`.
+- `components/ui/{button,card,tag}.tsx` & `components/theme/hud.tsx` (`HudLabel`, `NavLink`, `ScanlineOverlay`): semua memakai token CSS, min-height 44px pada tombol & nav link.
+- `content/site-content.ts`: struktur data + data terkonfirmasi (Alfi, Informatika, F. Sains, UIN SMH Banten, kata preloader, target Vercel); item yang belum diisi user bertanda `TODO(user)` (string/array kosong, tanpa lorem ipsum).
+- `app/page.tsx`: halaman uji palet, tipografi, tombol, kartu, nav, dan lapisan latar.
+- Verifikasi: `npx tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓ (font `.woff2` ter-bundle di `.next/static/media/`), grep warna hex/rgb/oklch/Tailwind di luar `lib/theme.ts` & `app/globals.css` → kosong, `curl` HTTP 200, computed style body `rgb(4, 3, 6)` / `rgb(205, 246, 255)` + font `"Chakra Petch"`. Note: `vision_analyze` tidak mengembalikan analisis visual (mengembalikan info model), sehingga verifikasi visual murni lewat computed style + inspeksi DOM.

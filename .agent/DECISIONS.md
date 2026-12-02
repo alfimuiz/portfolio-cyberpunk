@@ -20,3 +20,9 @@ Format: tanggal — keputusan — alasan.
 - **`lang="id"`** — isi situs Bahasa Indonesia (DESIGN.md / brief bagian 3).
 - **Next.js 16.5.0 memakai Cache Components** (`cacheComponents: true`, `partialPrefetching: true`) — scaffold default; Components harus client-side bila interaktif.
 - **README bawaan create-next-app dihapus** — akan ditulis ulang di Fase 9.
+
+## 2026-12-03 — Fase 2
+
+- **`Noto_Sans_JP` memakai `subsets: ["latin"]` + `preload: false`** — Google Fonts CSS untuk Noto Sans JP membagi CJK ke 124 slice `unicode-range`; di `next/font/google` tipe `subsets` hanya menerima `latin`/`cyrillic`/`vietnamese` namun seluruh `@font-face` slice CJK tetap dibundle otomatis oleh Next.js, dan `preload: false` mencegah browser mem-preload ratusan file woff2 pada initial load.
+- **Mode gelap saja** — blok `.dark` di `app/globals.css` dihapus; `:root` langsung mengikat token cyberpunk DESIGN.md.
+- **Varian komponen tema** — `button.tsx` direwrite ke token (radius 2px, label HUD uppercase tracking `0.24em`, min-h-11 / 44px touch target); ditambah `card.tsx`, `tag.tsx`, dan `components/theme/hud.tsx`.

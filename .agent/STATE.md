@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 1 — Scaffold (selesai)
-- **Waktu update terakhir:** 2026-12-03 05:10 SEAST
+- **Fase aktif:** Fase 2 — Fondasi desain (selesai)
+- **Waktu update terakhir:** 2026-12-03 05:32 SEAST
 
 ## Checklist per fase
 
@@ -28,11 +28,11 @@
 - [x] Commit awal fase dibuat
 
 ### Fase 2 — Fondasi desain
-- [ ] `lib/theme.ts` + CSS variables `app/globals.css`
-- [ ] Font via `next/font/google`
-- [ ] Utilitas glow / scanline / hud-label / varian button, card, tag, nav
-- [ ] `content/site-content.ts`
-- [ ] Halaman uji + grep warna kosong
+- [x] `lib/theme.ts` + CSS variables `app/globals.css` (mode gelap saja, radius ≤4px, identik DESIGN.md)
+- [x] Font via `next/font/google`: `app/fonts.ts` (Chakra Petch 400/500/600/700, JetBrains Mono 400/500, Noto Sans JP 700 `preload: false`)
+- [x] Utilitas `glow-primary`/`glow-accent`/`glow-panel`/`scanlines-overlay`/`hud-label`/`hud-corners`/`haze-layer`/`grid-layer` + varian `button`, `card`, `tag`, `NavLink`
+- [x] `content/site-content.ts` (data terkonfirmasi + placeholder kosong `TODO(user)`, tanpa lorem ipsum)
+- [x] Halaman uji di `app/page.tsx` + grep warna di luar token kosong + `tsc`/`lint`/`build` lolos
 
 ### Fase 3 — Preloader dan shell
 - [ ] `components/ui/neon-katakana-preloader.tsx` dari `reference/`
@@ -49,15 +49,12 @@
 
 ## Langkah berikutnya (spesifik)
 
-1. **Fase 2 — Fondasi desain:**
-   - `lib/theme.ts`: konstanta `background/surface/foreground/muted/primary/accent/haze` (hex dari DESIGN.md) + `CHAKRA_PETCH`, `JETBRAINS_MONO`, `NOTO_SANS_JP`.
-   - `app/globals.css`: ganti blok `:root`/`.dark` shadcn dengan token tema (hanya mode gelap), petakan `--background/--foreground/--card/--primary/--accent/--muted/--border/--ring/--radius` (radius kecil ≤4px), hapus blok `.dark`.
-   - `app/layout.tsx`: ganti Geist → `Chakra_Petch` (400,500,600,700), `JetBrains_Mono` (400,500), `Noto_Sans_JP` (700) via `next/font/google`; metadata id-ID + OG.
-   - `components/theme/*`: utilitas `glow`, `scanline overlay`, `hud-label`, plus varian `button/card/tag/nav` (rewrite `components/ui/button.tsx` ke token: `rounded-sm`, label HUD, focus ring cyan).
-   - `content/site-content.ts`: seluruh teks situs; string data yang belum ada dari user dibiarkan kosong + `TODO(user)`.
-   - Halaman uji sementara di `app/page.tsx` menampilkan palet, tipografi, tombol, kartu.
-   - Grep warna: `grep -rInE "#[0-9a-fA-F]{3,8}|rgb\(|oklch\(" app components content lib --include="*.tsx" --include="*.ts" --include="*.css"` → hanya boleh muncul di `lib/theme.ts` dan `app/globals.css`.
-2. Commit `phase-2: <ringkasan>`, tag `phase-2-done`, update STATE + LOG, lapor, berhenti.
+1. **Fase 3 — Preloader dan shell:**
+   - Salin `reference/neon-katakana-preloader.tsx` → `components/ui/neon-katakana-preloader.tsx` (perlu cek aturan ESLint React 19 `react-hooks/refs` — jangan ubah timeline internal; bila hanya ref sync ke `useEffect`, putuskan & catat di `DECISIONS.md`).
+   - Buat `components/site-shell.tsx` (`'use client'`): `NeonKatakanaPreloader` membungkus seluruh situs (`loop={false}`, `height="100svh"`, word `ポートフォリオ`, label `portfolio`, caption `open`, kicker `アルフィ / alfi-os`, density 1 desktop / ~0.6 mobile, `interactive` hanya `(pointer: fine)`).
+   - Tangani scroll container `.nkp-dest`: (a) scroll listener / scroll-spy / progress bar menempel ke `.nkp-dest`; (b) navigasi anchor pakai `scrollIntoView` bukan `window.scrollTo`; (c) `scroll-behavior: smooth` pada `.nkp-dest`; (d) uji sticky/fixed; kalau bermasalah, alternatif render konten di luar preloader setelah `onComplete` — catat di `DECISIONS.md`.
+   - Uji: tap untuk skip, keyboard Enter/Space, `prefers-reduced-motion`, tanpa console error.
+2. Update STATE + LOG, commit `phase-3: <ringkasan>`, tag `phase-3-done`, lapor, berhenti.
 
 ## Status git
 

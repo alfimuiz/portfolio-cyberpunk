@@ -1,69 +1,134 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Tag } from "@/components/ui/tag"
+import { HudLabel, NavLink, ScanlineOverlay } from "@/components/theme/hud"
+import { SITE_CONTENT } from "@/content/site-content"
 
-export default function Home() {
+/**
+ * Temporary theme-proof page (Fase 2). Replaced by the real single-page site
+ * in Fase 3+.
+ */
+export default function ThemeProof() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="relative mx-auto w-full max-w-6xl px-6 py-16">
+      <ScanlineOverlay />
+      <div className="space-y-16">
+        <section className="space-y-6">
+          <HudLabel tone="accent">Fase 2 — theme proof</HudLabel>
+          <h1 className="font-heading text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.05] tracking-[0.02em] glow-primary">
+            Display — Chakra Petch 700
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <h2 className="font-heading text-3xl font-bold tracking-[0.02em]">
+            Headline LG — 700
+          </h2>
+          <h3 className="font-heading text-xl font-semibold leading-tight tracking-[0.02em]">
+            Headline MD — 600
+          </h3>
+          <p className="max-w-prose text-base leading-relaxed text-muted-foreground">
+            Body MD — 400. Teks sekunder memakai token muted. Paragraf tidak
+            pernah memakai glow.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
+            Body SM — 400.
+          </p>
+          <p className="font-mono text-sm leading-relaxed">
+            Code — JetBrains Mono 400. 0123456789
+          </p>
+          <p className="font-jp text-base font-bold">日本語アクセント 700</p>
+          <HudLabel>HUD label — muted</HudLabel>
+          <HudLabel tone="primary">HUD label — primary</HudLabel>
+        </section>
+
+        <section className="space-y-6">
+          <HudLabel>Palette</HudLabel>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
+            {(
+              [
+                ["background", "bg-background"],
+                ["surface", "bg-surface"],
+                ["foreground", "bg-foreground"],
+                ["muted", "bg-muted-foreground"],
+                ["primary", "bg-primary"],
+                ["accent", "bg-accent"],
+                ["haze", "bg-haze"],
+              ] as const
+            ).map(([name, cls]) => (
+              <div key={name} className="space-y-2">
+                <div className={`h-16 border border-border ${cls}`} />
+                <p className="hud-label">{name}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="flex flex-wrap items-center gap-4">
+          <Button>Primary</Button>
+          <Button variant="outline">Ghost / outline</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="destructive">Destructive</Button>
+          <Button size="sm">Small</Button>
+          <Button size="lg">Large</Button>
+        </section>
+
+        <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Card>
+            <CardHeader>
+              <HudLabel tone="accent">Card title</HudLabel>
+              <CardTitle>Cyberpunk Neon Folder</CardTitle>
+              <CardDescription>
+                Border 1px primary beralpha, surface, padding 24px, hover
+                menambah glow tipis.
+              </CardDescription>
+            </CardHeader>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Tag>Next.js</Tag>
+              <Tag>TypeScript</Tag>
+              <Tag>Tailwind</Tag>
+            </div>
+          </Card>
+          <Card>
+            <CardHeader>
+              <HudLabel tone="accent">Card title</HudLabel>
+              <CardTitle>Cyberpunk Profile Card</CardTitle>
+              <CardDescription>
+                Judul kartu memakai headline-md (600). Isi body-md.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+          <Card>
+            <CardHeader>
+              <HudLabel tone="accent">Card title</HudLabel>
+              <CardTitle>Cyberpunk Terminal Hero</CardTitle>
+              <CardDescription>Radius 4px, tidak ada bayangan material.</CardDescription>
+            </CardHeader>
+          </Card>
+        </section>
+
+        <section className="rounded-md border border-border bg-surface p-6">
+          <HudLabel>Nav preview</HudLabel>
+          <nav className="mt-4 flex flex-wrap gap-2">
+            {SITE_CONTENT.nav.map((item, i) => (
+              <NavLink key={item.id} href={`#${item.id}`} active={i === 0}>
+                {item.code} {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        </section>
+
+        <section className="relative overflow-hidden rounded-md border border-border p-10">
+          <div className="absolute inset-0 haze-layer" />
+          <div className="absolute inset-0 grid-layer opacity-40" />
+          <ScanlineOverlay />
+          <div className="relative space-y-3">
+            <HudLabel>Layer test</HudLabel>
+            <p className="max-w-prose text-sm text-muted-foreground">
+              Haze merah gelap + grid cyan tipis sebagai latar. Overlay scanline
+              opasitas 0.06, non-interaktif.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  )
 }
