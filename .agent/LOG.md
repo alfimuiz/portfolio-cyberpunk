@@ -16,3 +16,21 @@
 ## 2026-12-03 04:42 SEAST — commit awal
 - `git init -b main`; commit `552fe34 phase-0: preflight, project memory, env setup` (11 file ter-track: `.agent/*`, `DESIGN.md`, `reference/*`, `.gitignore`).
 - Verifikasi secret: `grep 21st_sk` pada file ter-track → kosong. `.env.local` dan `API_KEY_21ST.txt` tidak ter-track.
+
+## 2026-12-03 04:45 SEAST — jawaban user dicatat, tag fase
+- Jawaban: palet DESIGN.md apa adanya ✅; kata preloader default `ポートフォリオ` / `portfolio` / `アルフィ / alfi-os` ✅; hosting Vercel ✅; data konten "skip dulu".
+- `BLOCKERS.md` diperbarui: 7 item `TODO(user)` tersisa (nama, tagline, bio, proyek, skill, kontak, CV).
+- Commit `f6c5cc8 phase-0: record user answers (palette, preloader word, Vercel) and content TODOs`; tag `phase-0-done`.
+- Verifikasi env: `API_KEY_21ST` terbaca dari `.env.local` (len 72, nilai tidak dicetak); `.env.local` tidak ter-track git.
+- Fase 0 ditutup. Fase 1 (scaffold) menunggu perintah "lanjut".
+
+## 2026-12-03 04:47–05:10 SEAST — Fase 1: scaffold
+- `create-next-app@latest` dijalankan di folder scratch `portfolio-scaffold` (folder proyek tidak kosong: `.agent/`, `reference/`, `DESIGN.md`, `.env.local`), lalu isinya dipindah ke root proyek; `.agent/`, `reference/`, `DESIGN.md`, `.env.local` tidak ditimpa. Boilerplate SVG `public/*.svg` dan README bawaan dihapus (README asli ditulis di Fase 9).
+- Stack terpasang: Next.js 16.5.0 (Turbopack, Cache Components on), React 19.3.1, TypeScript strict, Tailwind v4, ESLint 10, `alias @/*` → `./*` (bukan `src/`).
+- `npx shadcn@latest init -t next -b radix --css-variables --defaults` → `components.json` (style `radix-nova`, baseColor neutral, alias ui `@/components/ui`), `components/ui/button.tsx`, `lib/utils.ts`, `app/globals.css` di-update.
+- `package.json` name → `portfolio-cyberpunk`.
+- `tsconfig.json`: `exclude` tambah `reference` (file demo 21st.dev tidak boleh ikut typecheck/build sebelum disalin ke `components/ui/`).
+- `eslint.config.mjs`: `reference/**` masuk globalIgnores (kode vendored, bukan app code; memicu 3 error `react-hooks/refs`).
+- `app/layout.tsx`: `lang` `en` → `id`.
+- Verifikasi: `npm run build` sukses (route `/` statis, TS check lolos), `npm run lint` exit 0, `npm run dev` → HTTP 200 di `http://localhost:3000/` (dev server dimatikan setelah cek).
+- Secret: `grep` nilai key penuh pada file ter-stage → tidak ditemukan.

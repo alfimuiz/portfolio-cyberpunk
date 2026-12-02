@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 0 — Preflight, memori, dan data konten (selesai; konten menunggu user)
-- **Waktu update terakhir:** 2026-12-03 04:45 SEAST
+- **Fase aktif:** Fase 1 — Scaffold (selesai)
+- **Waktu update terakhir:** 2026-12-03 05:10 SEAST
 
 ## Checklist per fase
 
@@ -22,9 +22,10 @@
 - Data konten: skip dulu → isi `content/site-content.ts` pakai placeholder `TODO(user)`, tanpa data karangan
 
 ### Fase 1 — Scaffold
-- [ ] `create-next-app` (TS, Tailwind, ESLint, App Router, alias `@/*`)
-- [ ] `npx shadcn@latest init`
-- [ ] `npm run dev` jalan, `npm run build` sukses, commit
+- [x] `create-next-app` (TS, Tailwind, ESLint, App Router, alias `@/*`) — Next.js 16.5.0 + React 19.3.1 + Tailwind v4
+- [x] `npx shadcn@latest init` (base radix, css variables) → `components/ui/button.tsx`, `lib/utils.ts`, `components.json`
+- [x] `npm run dev` jalan (HTTP 200), `npm run build` sukses, `npm run lint` bersih
+- [x] Commit awal fase dibuat
 
 ### Fase 2 — Fondasi desain
 - [ ] `lib/theme.ts` + CSS variables `app/globals.css`
@@ -48,14 +49,19 @@
 
 ## Langkah berikutnya (spesifik)
 
-1. User mengirim data konten → catat di `content/site-content.ts` (Fase 2) dan buka `TODO(user)` yang terjawab di `BLOCKERS.md`.
-2. Mulai **Fase 1**: `npx create-next-app@latest . --ts --tailwind --eslint --app --src-dir=false --import-alias "@/*" --use-npm --no-turbopack --yes` di `C:/Users/AlfiMuiz/portfolio-cyberpunk`; bila menolak folder tidak kosong, scaffold di `C:/Users/AlfiMuiz/AppData/Local/hermes/cache/scratch/portfolio-scaffold` lalu pindahkan isi (skip `.agent/`, `reference/`, `DESIGN.md`, `.gitignore`, `.env.local`).
-3. `npx shadcn@latest init` dengan base color neutral/`zinc`, css variables aktif, alias `@/components`.
-4. Update STATE + LOG, commit `phase-1: <ringkasan>`, tag `phase-1-done`, lalu lapor dan berhenti.
+1. **Fase 2 — Fondasi desain:**
+   - `lib/theme.ts`: konstanta `background/surface/foreground/muted/primary/accent/haze` (hex dari DESIGN.md) + `CHAKRA_PETCH`, `JETBRAINS_MONO`, `NOTO_SANS_JP`.
+   - `app/globals.css`: ganti blok `:root`/`.dark` shadcn dengan token tema (hanya mode gelap), petakan `--background/--foreground/--card/--primary/--accent/--muted/--border/--ring/--radius` (radius kecil ≤4px), hapus blok `.dark`.
+   - `app/layout.tsx`: ganti Geist → `Chakra_Petch` (400,500,600,700), `JetBrains_Mono` (400,500), `Noto_Sans_JP` (700) via `next/font/google`; metadata id-ID + OG.
+   - `components/theme/*`: utilitas `glow`, `scanline overlay`, `hud-label`, plus varian `button/card/tag/nav` (rewrite `components/ui/button.tsx` ke token: `rounded-sm`, label HUD, focus ring cyan).
+   - `content/site-content.ts`: seluruh teks situs; string data yang belum ada dari user dibiarkan kosong + `TODO(user)`.
+   - Halaman uji sementara di `app/page.tsx` menampilkan palet, tipografi, tombol, kartu.
+   - Grep warna: `grep -rInE "#[0-9a-fA-F]{3,8}|rgb\(|oklch\(" app components content lib --include="*.tsx" --include="*.ts" --include="*.css"` → hanya boleh muncul di `lib/theme.ts` dan `app/globals.css`.
+2. Commit `phase-2: <ringkasan>`, tag `phase-2-done`, update STATE + LOG, lapor, berhenti.
 
 ## Status git
 
 - Repo: `C:/Users/AlfiMuiz/portfolio-cyberpunk` (`git init` di Fase 0)
 - Branch: `main`
-- Commit terakhir: `552fe34 phase-0: preflight, project memory, env setup`
+- Commit terakhir: lihat `git log --oneline` (Fase 0: `552fe34`, `f6c5cc8`; Fase 1 menyusul)
 - Tidak ada `git push` tanpa permintaan user.

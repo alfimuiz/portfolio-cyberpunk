@@ -10,3 +10,13 @@ Format: tanggal — keputusan — alasan.
 - **Palet preloader memakai DEFAULT_PALETTE komponen** (`#040306`/`#22c8ff`/`#cdf6ff`/`#ff2742`/`#5c0820`) — nilainya identik dengan token bagian 3 prompt dan DESIGN.md, jadi tidak perlu override.
 - **Kunci scroll di dalam `.nkp-dest`** (bukan `window`) — konsekuensi arsitektur yang harus ditangani di Fase 3: scroll listener, scroll-spy, progress bar, navigasi anchor (`scrollIntoView`), `scroll-behavior: smooth` pada `.nkp-dest`, serta uji elemen sticky/fixed. Bila (a)–(d) bermasalah, alternatif: render konten di luar komponen setelah `onComplete` — keputusan diambil saat Fase 3.
 - **`reference/` tidak diubah** — DESIGN.md dan master prompt menyatakan preloader dipakai apa adanya tanpa mengubah timeline internal.
+
+## 2026-12-03 — Fase 1
+
+- **Scaffold di folder scratch lalu dipindah** — folder proyek tidak kosong (`.agent/`, `reference/`, `DESIGN.md`, `.env.local`), jadi `create-next-app` dijalankan di `AppData/Local/hermes/cache/scratch/portfolio-scaffold` lalu isinya dipindah ke root. Isi proyek lama tidak ditimpa.
+- **Tanpa `src/`** — `--no-src-dir`, alias `@/*` → `./*` sesuai konvensi shadcn dan instruksi brief.
+- **`reference/` di-exclude dari tsconfig + eslint** — file demo 21st.dev mengimpor `@/components/ui/neon-katakana-preloader` yang belum ada (TS2307) dan memicu 3 error `react-hooks/refs`. Kode vendored bukan app code; akan disalin ke `components/ui/` pada Fase 3 dan saat itu aturan berlaku untuk salinan tersebut.
+- **shadcn `init` tanpa interaktif** — `-t next -b radix --css-variables --defaults` (style `radix-nova`). Versi shadcn terbaru memakai paket `cn` untuk `cn()` dan `radix-ui` sebagai satu paket; bukan versi `shadcn/ui` klasik. Token shadcn yang digenerate akan ditimpa total oleh token tema di Fase 2.
+- **`lang="id"`** — isi situs Bahasa Indonesia (DESIGN.md / brief bagian 3).
+- **Next.js 16.5.0 memakai Cache Components** (`cacheComponents: true`, `partialPrefetching: true`) — scaffold default; Components harus client-side bila interaktif.
+- **README bawaan create-next-app dihapus** — akan ditulis ulang di Fase 9.
