@@ -2,7 +2,7 @@
 
 | Nama | Author | URL | Lisensi | Dependensi | Status | File hasil |
 | --- | --- | --- | --- | --- | --- | --- |
-| Neon Katakana Preloader | 21st.dev / kedhareswer | https://21st.dev/@kedhareswer/components/neon-katakana-preloader | MIT | react saja | adapted (kode referensi di `reference/`, akan disalin ke `components/ui/` pada Fase 3) | `reference/neon-katakana-preloader.tsx`, `reference/neon-katakana-preloader.demo.tsx` |
+| Neon Katakana Preloader | 21st.dev / kedhareswer | https://21st.dev/@kedhareswer/components/neon-katakana-preloader | MIT | react saja | adapted (disalin dari `reference/`, 3 ref sync dipindah ke `useEffect`) | `components/ui/neon-katakana-preloader.tsx` |
 | CyberpunkTerminalHero | 21st.dev / dhileepkumargm | https://21st.dev/@dhileepkumargm/components/cyberpunk-terminal-hero | unknown (perlu dicek saat install) | belum diketahui | planned (P0) | — |
 | Cyberpunk Profile Card | 21st.dev / dev.yadhakim | https://21st.dev/@dev.yadhakim/components/cyberpunk-profile-card | unknown (perlu dicek saat install) | belum diketahui | planned (P0) | — |
 | Cyberpunk Neon Folder | 21st.dev / spydiecy | https://21st.dev/@spydiecy/components/cyberpunk-neon-folder | unknown (perlu dicek saat install) | belum diketahui | planned (P0) | — |

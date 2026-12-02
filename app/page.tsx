@@ -1,134 +1,98 @@
+"use client"
+
+import { SiteShell, useSiteScroll } from "@/components/site-shell"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tag } from "@/components/ui/tag"
 import { HudLabel, NavLink, ScanlineOverlay } from "@/components/theme/hud"
 import { SITE_CONTENT } from "@/content/site-content"
 
-/**
- * Temporary theme-proof page (Fase 2). Replaced by the real single-page site
- * in Fase 3+.
- */
-export default function ThemeProof() {
+function ShellHarnessInner() {
+  const { progress, activeId, scrollToId, ready } = useSiteScroll()
+
   return (
-    <main className="relative mx-auto w-full max-w-6xl px-6 py-16">
-      <ScanlineOverlay />
-      <div className="space-y-16">
-        <section className="space-y-6">
-          <HudLabel tone="accent">Fase 2 — theme proof</HudLabel>
-          <h1 className="font-heading text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.05] tracking-[0.02em] glow-primary">
-            Display — Chakra Petch 700
-          </h1>
-          <h2 className="font-heading text-3xl font-bold tracking-[0.02em]">
-            Headline LG — 700
-          </h2>
-          <h3 className="font-heading text-xl font-semibold leading-tight tracking-[0.02em]">
-            Headline MD — 600
-          </h3>
-          <p className="max-w-prose text-base leading-relaxed text-muted-foreground">
-            Body MD — 400. Teks sekunder memakai token muted. Paragraf tidak
-            pernah memakai glow.
-          </p>
-          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
-            Body SM — 400.
-          </p>
-          <p className="font-mono text-sm leading-relaxed">
-            Code — JetBrains Mono 400. 0123456789
-          </p>
-          <p className="font-jp text-base font-bold">日本語アクセント 700</p>
-          <HudLabel>HUD label — muted</HudLabel>
-          <HudLabel tone="primary">HUD label — primary</HudLabel>
-        </section>
-
-        <section className="space-y-6">
-          <HudLabel>Palette</HudLabel>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
-            {(
-              [
-                ["background", "bg-background"],
-                ["surface", "bg-surface"],
-                ["foreground", "bg-foreground"],
-                ["muted", "bg-muted-foreground"],
-                ["primary", "bg-primary"],
-                ["accent", "bg-accent"],
-                ["haze", "bg-haze"],
-              ] as const
-            ).map(([name, cls]) => (
-              <div key={name} className="space-y-2">
-                <div className={`h-16 border border-border ${cls}`} />
-                <p className="hud-label">{name}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="flex flex-wrap items-center gap-4">
-          <Button>Primary</Button>
-          <Button variant="outline">Ghost / outline</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="destructive">Destructive</Button>
-          <Button size="sm">Small</Button>
-          <Button size="lg">Large</Button>
-        </section>
-
-        <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <Card>
-            <CardHeader>
-              <HudLabel tone="accent">Card title</HudLabel>
-              <CardTitle>Cyberpunk Neon Folder</CardTitle>
-              <CardDescription>
-                Border 1px primary beralpha, surface, padding 24px, hover
-                menambah glow tipis.
-              </CardDescription>
-            </CardHeader>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Tag>Next.js</Tag>
-              <Tag>TypeScript</Tag>
-              <Tag>Tailwind</Tag>
-            </div>
-          </Card>
-          <Card>
-            <CardHeader>
-              <HudLabel tone="accent">Card title</HudLabel>
-              <CardTitle>Cyberpunk Profile Card</CardTitle>
-              <CardDescription>
-                Judul kartu memakai headline-md (600). Isi body-md.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          <Card>
-            <CardHeader>
-              <HudLabel tone="accent">Card title</HudLabel>
-              <CardTitle>Cyberpunk Terminal Hero</CardTitle>
-              <CardDescription>Radius 4px, tidak ada bayangan material.</CardDescription>
-            </CardHeader>
-          </Card>
-        </section>
-
-        <section className="rounded-md border border-border bg-surface p-6">
-          <HudLabel>Nav preview</HudLabel>
-          <nav className="mt-4 flex flex-wrap gap-2">
-            {SITE_CONTENT.nav.map((item, i) => (
-              <NavLink key={item.id} href={`#${item.id}`} active={i === 0}>
+    <div className="relative min-h-full">
+      {/* Sticky header inside `.nkp-dest` — tested in Fase 3 */}
+      <header className="sticky top-0 z-10 border-b border-border bg-background/95 backdrop-blur-xs">
+        <div
+          aria-hidden
+          className="h-0.5 bg-primary transition-[width] duration-75"
+          style={{ width: `${Math.round(progress * 100)}%` }}
+        />
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-2">
+          <HudLabel tone="primary">
+            {ready ? "gate: open" : "gate: active"} · {Math.round(progress * 100)}%
+          </HudLabel>
+          <nav aria-label="Navigasi uji" className="flex flex-wrap gap-1">
+            {SITE_CONTENT.nav.map((item) => (
+              <NavLink
+                key={item.id}
+                href={`#${item.id}`}
+                active={activeId === item.id}
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToId(item.id)
+                }}
+              >
                 {item.code} {item.label}
               </NavLink>
             ))}
           </nav>
-        </section>
+        </div>
+      </header>
 
-        <section className="relative overflow-hidden rounded-md border border-border p-10">
-          <div className="absolute inset-0 haze-layer" />
-          <div className="absolute inset-0 grid-layer opacity-40" />
-          <ScanlineOverlay />
-          <div className="relative space-y-3">
-            <HudLabel>Layer test</HudLabel>
-            <p className="max-w-prose text-sm text-muted-foreground">
-              Haze merah gelap + grid cyan tipis sebagai latar. Overlay scanline
-              opasitas 0.06, non-interaktif.
-            </p>
+      <main className="relative mx-auto w-full max-w-6xl space-y-24 px-6 py-16">
+        <ScanlineOverlay />
+
+        <section id="hero" className="min-h-[60svh] space-y-6 scroll-mt-20">
+          <HudLabel tone="accent">01 {"//"} Beranda</HudLabel>
+          <h1 className="font-heading text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.05] tracking-[0.02em] glow-primary">
+            {SITE_CONTENT.identity.nickname} — Portofolio
+          </h1>
+          <p className="max-w-prose text-base text-muted-foreground">
+            Shell preloader aktif. Section sementara untuk menguji scroll di
+            dalam `.nkp-dest`, sticky header, progress bar, dan scroll-spy.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={() => scrollToId("projects")}>Lihat proyek</Button>
+            <Button variant="outline" onClick={() => scrollToId("contact")}>
+              Kontak
+            </Button>
           </div>
         </section>
-      </div>
-    </main>
+
+        {SITE_CONTENT.nav.slice(1).map((sec) => (
+          <section
+            key={sec.id}
+            id={sec.id}
+            className="min-h-[55svh] space-y-4 scroll-mt-20 border-t border-border pt-12"
+          >
+          <HudLabel tone="accent">
+            {sec.code} {"//"} {sec.label}
+          </HudLabel>
+            <Card>
+              <CardHeader>
+                <CardTitle>Section {sec.label}</CardTitle>
+                <CardDescription>
+                  Placeholder sementara (Fase 3). Akan diisi di Fase 4–7.
+                </CardDescription>
+              </CardHeader>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Tag>{sec.id}</Tag>
+                <Tag>TODO(user)</Tag>
+              </div>
+            </Card>
+          </section>
+        ))}
+      </main>
+    </div>
+  )
+}
+
+export default function HomePage() {
+  return (
+    <SiteShell>
+      <ShellHarnessInner />
+    </SiteShell>
   )
 }

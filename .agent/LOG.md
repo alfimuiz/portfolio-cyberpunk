@@ -43,3 +43,9 @@
 - `content/site-content.ts`: struktur data + data terkonfirmasi (Alfi, Informatika, F. Sains, UIN SMH Banten, kata preloader, target Vercel); item yang belum diisi user bertanda `TODO(user)` (string/array kosong, tanpa lorem ipsum).
 - `app/page.tsx`: halaman uji palet, tipografi, tombol, kartu, nav, dan lapisan latar.
 - Verifikasi: `npx tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓ (font `.woff2` ter-bundle di `.next/static/media/`), grep warna hex/rgb/oklch/Tailwind di luar `lib/theme.ts` & `app/globals.css` → kosong, `curl` HTTP 200, computed style body `rgb(4, 3, 6)` / `rgb(205, 246, 255)` + font `"Chakra Petch"`. Note: `vision_analyze` tidak mengembalikan analisis visual (mengembalikan info model), sehingga verifikasi visual murni lewat computed style + inspeksi DOM.
+
+## 2026-12-03 05:35–05:45 SEAST — Fase 3: preloader dan shell
+- `components/ui/neon-katakana-preloader.tsx`: disalin dari `reference/`; 3 ref sync dipindah ke `useEffect` (lolos React 19 `react-hooks/refs`), `eslint-disable-next-line` usang dihapus, `.nkp-dest` diberi `scroll-behavior: smooth` (dimatikan pada `prefers-reduced-motion`).
+- `components/site-shell.tsx`: `SiteShell` + `useSiteScroll()` membungkus halaman dengan `NeonKatakanaPreloader` (`loop={false}`, `height="100svh"`, density `1`/`0.6`, `interactive` `(pointer: fine)`), mengikat scroll listener, progress, scroll-spy, dan `scrollIntoView` ke `.nkp-dest`.
+- `app/page.tsx`: halaman harness sementara menguji sticky header, progress bar, scroll-spy, dan anchor ke section placeholder.
+- Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna di luar token & preloader → kosong. Browser `next start`: phase `boot` → `done` (3.0s), `scrollIntoView` `#projects` → `scrollTop: 1112`, sticky header `top: 0`, `gate: open · 80%`, `errs: []`, `prefers-reduced-motion` `scrollBehavior: auto`.

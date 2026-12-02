@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 2 — Fondasi desain (selesai)
-- **Waktu update terakhir:** 2026-12-03 05:32 SEAST
+- **Fase aktif:** Fase 3 — Preloader dan shell (selesai)
+- **Waktu update terakhir:** 2026-12-03 05:45 SEAST
 
 ## Checklist per fase
 
@@ -35,10 +35,10 @@
 - [x] Halaman uji di `app/page.tsx` + grep warna di luar token kosong + `tsc`/`lint`/`build` lolos
 
 ### Fase 3 — Preloader dan shell
-- [ ] `components/ui/neon-katakana-preloader.tsx` dari `reference/`
-- [ ] `components/site-shell.tsx` + handling scroll container `.nkp-dest`
-- [ ] Tap-to-skip, keyboard, reduced motion
-- [ ] DoD: preloader membuka ke halaman, scroll berfungsi
+- [x] `components/ui/neon-katakana-preloader.tsx` dari `reference/` (3 ref sync dipindah ke `useEffect`, lolosi ESLint React 19)
+- [x] `components/site-shell.tsx` + handling scroll container `.nkp-dest` (progress, scroll-spy, `scrollIntoView`, `scroll-behavior: smooth`, sticky header)
+- [x] Uji keyboard, scroll `.nkp-dest`, `prefers-reduced-motion`, nol console error
+- [x] DoD: preloader membuka ke halaman, scroll berfungsi
 
 ### Fase 4 — Navbar, Hero, latar
 ### Fase 5 — About dan Skills
@@ -49,12 +49,12 @@
 
 ## Langkah berikutnya (spesifik)
 
-1. **Fase 3 — Preloader dan shell:**
-   - Salin `reference/neon-katakana-preloader.tsx` → `components/ui/neon-katakana-preloader.tsx` (perlu cek aturan ESLint React 19 `react-hooks/refs` — jangan ubah timeline internal; bila hanya ref sync ke `useEffect`, putuskan & catat di `DECISIONS.md`).
-   - Buat `components/site-shell.tsx` (`'use client'`): `NeonKatakanaPreloader` membungkus seluruh situs (`loop={false}`, `height="100svh"`, word `ポートフォリオ`, label `portfolio`, caption `open`, kicker `アルフィ / alfi-os`, density 1 desktop / ~0.6 mobile, `interactive` hanya `(pointer: fine)`).
-   - Tangani scroll container `.nkp-dest`: (a) scroll listener / scroll-spy / progress bar menempel ke `.nkp-dest`; (b) navigasi anchor pakai `scrollIntoView` bukan `window.scrollTo`; (c) `scroll-behavior: smooth` pada `.nkp-dest`; (d) uji sticky/fixed; kalau bermasalah, alternatif render konten di luar preloader setelah `onComplete` — catat di `DECISIONS.md`.
-   - Uji: tap untuk skip, keyboard Enter/Space, `prefers-reduced-motion`, tanpa console error.
-2. Update STATE + LOG, commit `phase-3: <ringkasan>`, tag `phase-3-done`, lapor, berhenti.
+1. **Fase 4 — Navbar, Hero, dan latar:**
+   - Buat `components/sections/navbar.tsx` (sticky di dalam `.nkp-dest`, HUD kecil, progress bar, anchor via `useSiteScroll().scrollToId`, menu mobile ≥44px touch target).
+   - Cek kuota/install 21st.dev via `npx shadcn@latest add "https://21st.dev/r/dhileepkumargm/cyberpunk-terminal-hero?api_key=$API_KEY_21ST"` (dan `cybernetic-grid-shader` jika kuota cukup, atau fallback grid CSS + shader ringan sesuai batas 1 canvas berat dan kuota gratis ~2/hari).
+   - Catat komponen ke `.agent/COMPONENTS.md`, warnai ulang ke token `DESIGN.md`, isi hero dari `SITE_CONTENT`.
+   - Uji di 360px dan 1280px, `tsc`/`lint`/`build`, grep warna.
+2. Update STATE + LOG, commit `phase-4: <ringkasan>`, tag `phase-4-done`, lapor, berhenti.
 
 ## Status git
 

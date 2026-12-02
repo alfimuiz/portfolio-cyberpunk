@@ -26,3 +26,9 @@ Format: tanggal — keputusan — alasan.
 - **`Noto_Sans_JP` memakai `subsets: ["latin"]` + `preload: false`** — Google Fonts CSS untuk Noto Sans JP membagi CJK ke 124 slice `unicode-range`; di `next/font/google` tipe `subsets` hanya menerima `latin`/`cyrillic`/`vietnamese` namun seluruh `@font-face` slice CJK tetap dibundle otomatis oleh Next.js, dan `preload: false` mencegah browser mem-preload ratusan file woff2 pada initial load.
 - **Mode gelap saja** — blok `.dark` di `app/globals.css` dihapus; `:root` langsung mengikat token cyberpunk DESIGN.md.
 - **Varian komponen tema** — `button.tsx` direwrite ke token (radius 2px, label HUD uppercase tracking `0.24em`, min-h-11 / 44px touch target); ditambah `card.tsx`, `tag.tsx`, dan `components/theme/hud.tsx`.
+
+## 2026-12-03 — Fase 3
+
+- **Scroll di dalam `.nkp-dest` dipertahankan (tidak pakai fallback luar preloader)** — `SiteShell` (`components/site-shell.tsx`) menyediakan `useSiteScroll()` yang mengikat listener `scroll`, `progress`, `activeId` (scroll-spy), dan `scrollToId` (`scrollIntoView`) langsung ke `.nkp-dest`, plus `scroll-behavior: smooth` di CSS (dimatikan saat `prefers-reduced-motion: reduce`). Uji produksi membuktikan `sticky top-0` header dan `scrollIntoView` bekerja mulus (`headerTop: 0`, `projectsTop: 80`, `scrollTop: 1112`, `gate: open · 80%`).
+- **Perbaikan lint React 19 pada `neon-katakana-preloader.tsx`** — 3 assignment ref saat render (`phaseRef`, `progressRef`, `onCompleteRef`) dipindahkan ke `React.useEffect` dan `eslint-disable-next-line` usang di baris 1003 dihapus agar lolos `eslint` tanpa mengubah logika timeline/canvas.
+- **Catatan `prefers-reduced-motion` pada `neon-katakana-preloader.tsx`** — `.nkp-root` sudah menonaktifkan animasi grain/roll/haze/glitch, dan `.nkp-dest` mematikan `scroll-behavior: smooth`; durasi phase timeline bawaan (~3s, skip via tap/Enter/Space di akhir boot/lock) dipertahankan sesuai kode referensi.
