@@ -49,3 +49,10 @@
 - `components/site-shell.tsx`: `SiteShell` + `useSiteScroll()` membungkus halaman dengan `NeonKatakanaPreloader` (`loop={false}`, `height="100svh"`, density `1`/`0.6`, `interactive` `(pointer: fine)`), mengikat scroll listener, progress, scroll-spy, dan `scrollIntoView` ke `.nkp-dest`.
 - `app/page.tsx`: halaman harness sementara menguji sticky header, progress bar, scroll-spy, dan anchor ke section placeholder.
 - Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna di luar token & preloader → kosong. Browser `next start`: phase `boot` → `done` (3.0s), `scrollIntoView` `#projects` → `scrollTop: 1112`, sticky header `top: 0`, `gate: open · 80%`, `errs: []`, `prefers-reduced-motion` `scrollBehavior: auto`.
+
+## 2026-12-03 05:48–05:57 SEAST — Fase 4: navbar, hero, dan latar
+- `21st.dev` check: `dhileepkumargm/cyberpunk-terminal-hero` gagal (`[This component is private]`) → di-drop, dibuat hero orisinal `components/sections/hero.tsx`. `dhileepkumargm/cybernetic-grid-shader` berhasil diinstall (`three@^0.187.0` + devDep `@types/three`).
+- `components/cybernetic-grid-shader.tsx`: di-scope `absolute inset-0` ke `#hero`, uniform warna diubah ke `THEME` (cyan + merah), fallback ke `.haze-layer` + `.grid-layer` saat WebGL error atau `prefers-reduced-motion`.
+- `components/sections/navbar.tsx`: sticky navbar di dalam `.nkp-dest`, progress bar, scroll-spy, drawer mobile (`44x44` button).
+- `app/page.tsx`: Navbar + HeroSection + placeholder section tersisa.
+- Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna → kosong. Browser `next start` di port 3005: 360x780 (`overflowX: False`, `heroCanvases: 1`, `mobileBtnSize: 44x44`, drawer 5 link) dan 1280x800 (`overflowX: False`, `heroCanvases: 1`, `h1Text: Alfi`). (Catatan: proses `next start` lama masih menempati port 3000 di luar `process_manage`).

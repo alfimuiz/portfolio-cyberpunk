@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 3 — Preloader dan shell (selesai)
-- **Waktu update terakhir:** 2026-12-03 05:45 SEAST
+- **Fase aktif:** Fase 4 — Navbar, Hero, dan latar (selesai)
+- **Waktu update terakhir:** 2026-12-03 05:57 SEAST
 
 ## Checklist per fase
 
@@ -41,6 +41,11 @@
 - [x] DoD: preloader membuka ke halaman, scroll berfungsi
 
 ### Fase 4 — Navbar, Hero, latar
+- [x] `components/sections/navbar.tsx` (sticky HUD, progress bar, scroll-spy, drawer mobile ≥44px)
+- [x] `CyberpunkTerminalHero` dicek (`[This component is private]`, di-drop, diganti hero terminal orisinal `components/sections/hero.tsx`)
+- [x] `CyberneticGridShader` (`three`) diinstall, di-scope ke `#hero`, diwarnai ulang ke `THEME`, fallback CSS + `prefers-reduced-motion`
+- [x] Uji `tsc`/`lint`/`build`, grep warna kosong, browser 360px & 1280px (1 canvas, no overflow-x, 44x44 mobile button, 5 drawer link)
+
 ### Fase 5 — About dan Skills
 ### Fase 6 — Projects
 ### Fase 7 — Contact, Footer, aksen efek
@@ -49,12 +54,13 @@
 
 ## Langkah berikutnya (spesifik)
 
-1. **Fase 4 — Navbar, Hero, dan latar:**
-   - Buat `components/sections/navbar.tsx` (sticky di dalam `.nkp-dest`, HUD kecil, progress bar, anchor via `useSiteScroll().scrollToId`, menu mobile ≥44px touch target).
-   - Cek kuota/install 21st.dev via `npx shadcn@latest add "https://21st.dev/r/dhileepkumargm/cyberpunk-terminal-hero?api_key=$API_KEY_21ST"` (dan `cybernetic-grid-shader` jika kuota cukup, atau fallback grid CSS + shader ringan sesuai batas 1 canvas berat dan kuota gratis ~2/hari).
-   - Catat komponen ke `.agent/COMPONENTS.md`, warnai ulang ke token `DESIGN.md`, isi hero dari `SITE_CONTENT`.
-   - Uji di 360px dan 1280px, `tsc`/`lint`/`build`, grep warna.
-2. Update STATE + LOG, commit `phase-4: <ringkasan>`, tag `phase-4-done`, lapor, berhenti.
+1. **Fase 5 — About dan Skills:**
+   - Coba install `dev.yadhakim/cyberpunk-profile-card` (P0) via `npx --yes shadcn@latest add "https://21st.dev/r/dev.yadhakim/cyberpunk-profile-card?api_key=$API_KEY_21ST"` (waspadai batas harian ~2/hari atau status private; kalau ditolak, catat dan buat komponen orisinal).
+   - Catat ke `.agent/COMPONENTS.md`, warnai ulang ke token `DESIGN.md`.
+   - Buat `components/sections/about.tsx` (membaca `SITE_CONTENT.identity` — tampilkan "belum diisi" untuk field `TODO(user)`).
+   - Buat `components/sections/skills.tsx` (Bento Grid dari shadcn `Card` + `Tag` + ikon `lucide-react`, membaca `SITE_CONTENT.skills` dengan state kosong `TODO(user)` yang jelas).
+   - Pasang ke `app/page.tsx`, uji `tsc`/`lint`/`build`, grep warna, kontras & responsivitas.
+2. Update STATE + LOG, commit `phase-5: <ringkasan>`, tag `phase-5-done`, lapor, berhenti.
 
 ## Status git
 
