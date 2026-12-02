@@ -43,3 +43,9 @@ Format: tanggal — keputusan — alasan.
 
 - **`Cyberpunk Profile Card` di-drop, diganti kartu profil orisinal (`components/sections/about.tsx`)** — `npx shadcn@latest add "https://21st.dev/r/dev.yadhakim/cyberpunk-profile-card?api_key=$API_KEY_21ST"` gagal dengan `[Component not found]`; dibuat komponen orisinal yang membaca `SITE_CONTENT.identity` dan menampilkan `"belum diisi"` / `TODO(user)` untuk field kosong.
 - **`SkillsSection` dibangun sebagai Bento Grid dari shadcn `Card` + `Tag` + `lucide-react` (`components/sections/skills.tsx`)** — tidak memuat gambar logo dari URL eksternal sesuai DESIGN.md, dan menampilkan state kosong `TODO(user)` ketika `SITE_CONTENT.skills` masih kosong.
+
+## 2026-12-03 — Fase 6
+
+- **`Cyberpunk Neon Folder` di-drop, diganti kartu folder neon orisinal (`components/sections/projects.tsx`)** — `npx shadcn@latest add "https://21st.dev/r/spydiecy/cyberpunk-neon-folder?api_key=$API_KEY_21ST"` gagal dengan `[Marketplace membership required]`. Dibuat `ProjectFolderCard` berbasis `<button>` native agar dapat diakses penuh lewat keyboard (Tab/Enter/Space) dan sentuh.
+- **Detail proyek menggunakan shadcn `Dialog` (`components/ui/dialog.tsx`)** — diinstall lewat `npx shadcn@latest add dialog` dan diwarnai ulang ke token `DESIGN.md` (`bg-background/80`, `bg-surface`, `border-primary/40`, `glow-panel`, radius `rounded-md`, tombol tutup `44x44`); perubahan otomatis shadcn pada `components/ui/button.tsx` dikembalikan ke versi bertoken.
+- **3 slot placeholder `TODO(user)` saat `SITE_CONTENT.projects` kosong** — memenuhi syarat tampilan minimal 3 proyek yang dapat dibuka tanpa mengarang data fiktif. Gambar proyek memakai `next/image` khusus path lokal `/projects/...` (tanpa hotlink).

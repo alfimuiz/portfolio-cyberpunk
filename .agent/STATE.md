@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 5 — About dan Skills (selesai)
-- **Waktu update terakhir:** 2026-12-03 06:05 SEAST
+- **Fase aktif:** Fase 6 — Projects (selesai)
+- **Waktu update terakhir:** 2026-12-03 06:12 SEAST
 
 ## Checklist per fase
 
@@ -52,18 +52,23 @@
 - [x] Pasang di `app/page.tsx`, `tsc`/`lint`/`build` lolos, grep warna kosong, browser 360px & 1280px lolos (`overflowX: false`, `externalImgs: 0`)
 
 ### Fase 6 — Projects
+- [x] Cek `spydiecy/cyberpunk-neon-folder` (`[Marketplace membership required]` → diganti kartu folder neon orisinal)
+- [x] Install & warnai ulang shadcn `Dialog` (`components/ui/dialog.tsx`) ke token `DESIGN.md`, tombol tutup ≥44px
+- [x] Buat `components/sections/projects.tsx` (3 slot `TODO(user)` saat kosong, gambar lokal `public/projects/` via `next/image`, detail di Dialog)
+- [x] Pasang di `app/page.tsx`, `tsc`/`lint`/`build` lolos, grep warna kosong, browser uji 3 kartu + buka Dialog + tutup Escape
+
 ### Fase 7 — Contact, Footer, aksen efek
 ### Fase 8 — QA dan polish
 ### Fase 9 — Dokumentasi dan serah terima
 
 ## Langkah berikutnya (spesifik)
 
-1. **Fase 6 — Projects:**
-   - Coba install `spydiecy/cyberpunk-neon-folder` (P0) via `npx --yes shadcn@latest add "https://21st.dev/r/spydiecy/cyberpunk-neon-folder?api_key=$API_KEY_21ST"`; bila ditolak/not found/limit, catat dan buat kartu neon folder orisinal.
-   - Install/buat shadcn `Dialog` (`components/ui/dialog.tsx`) untuk detail proyek dengan dukungan keyboard (Tab/Escape) dan sentuh (≥44px).
-   - Buat `components/sections/projects.tsx` membaca `SITE_CONTENT.projects` (tidak hotlink gambar luar; gunakan `public/projects/` bila ada, atau state `TODO(user)` yang jelas jika daftar proyek masih kosong).
-   - Uji `tsc`/`lint`/`build`, grep warna, dan buka-tutup Dialog via keyboard/klik.
-2. Update STATE + LOG, commit `phase-6: <ringkasan>`, tag `phase-6-done`, lapor, berhenti.
+1. **Fase 7 — Contact, Footer, aksen efek:**
+   - Buat `components/sections/contact.tsx` (tautan email, GitHub, LinkedIn, CV dari `SITE_CONTENT.contact`; tanpa backend/form; tampilkan `"belum diisi"` / `TODO(user)` yang jelas untuk tautan yang masih kosong).
+   - Buat `components/sections/footer.tsx` berisi kredit lengkap author & URL komponen (`Neon Katakana Preloader` @kedhareswer, `Cybernetic Grid shader` @dhileepkumargm, `shadcn/ui`, `lucide-react`).
+   - Pertimbangkan `NeoGlitch` / `GlitchCursor` (P2): hanya untuk judul utama / opsional, nonaktif di layar sentuh `(pointer: coarse)` dan saat `prefers-reduced-motion: reduce`; cek apakah masih relevan atau cukup efek glitch ringan CSS/canvas yang sudah ada agar tetap ringan.
+   - Pasang ke `app/page.tsx` menggantikan placeholder terakhir; uji `tsc`/`lint`/`build`, grep warna, cek tautan mati & keterbacaan.
+2. Update STATE + LOG, commit `phase-7: <ringkasan>`, tag `phase-7-done`, lapor, berhenti.
 
 ## Status git
 

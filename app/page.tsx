@@ -3,6 +3,7 @@
 import { AboutSection } from "@/components/sections/about"
 import { HeroSection } from "@/components/sections/hero"
 import { Navbar } from "@/components/sections/navbar"
+import { ProjectsSection } from "@/components/sections/projects"
 import { SkillsSection } from "@/components/sections/skills"
 import { SiteShell } from "@/components/site-shell"
 import { HudLabel } from "@/components/theme/hud"
@@ -19,9 +20,10 @@ export default function HomePage() {
           <HeroSection />
           <AboutSection />
           <SkillsSection />
+          <ProjectsSection />
 
-          {/* Remaining sections stay as clean placeholders until Fase 6–7 */}
-          {SITE_CONTENT.nav.slice(3).map((sec) => (
+          {/* Contact section stays as placeholder until Fase 7 */}
+          {SITE_CONTENT.nav.slice(4).map((sec) => (
             <section
               key={sec.id}
               id={sec.id}
@@ -34,7 +36,7 @@ export default function HomePage() {
                 <CardHeader>
                   <CardTitle>Section {sec.label}</CardTitle>
                   <CardDescription>
-                    Placeholder sementara — akan dibangun pada Fase 6–7.
+                    Placeholder sementara — akan dibangun pada Fase 7.
                   </CardDescription>
                 </CardHeader>
                 <div className="mt-4 flex flex-wrap gap-2">

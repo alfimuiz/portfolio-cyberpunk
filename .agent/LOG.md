@@ -62,3 +62,9 @@
 - `components/sections/skills.tsx`: Bento Grid dibangun dengan shadcn `Card` + `Tag` + `lucide-react` (tanpa logo URL luar); menampilkan state `TODO(user)` ketika `SITE_CONTENT.skills` kosong.
 - `app/page.tsx`: memasang `AboutSection` dan `SkillsSection`.
 - Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna → kosong. Browser `next start` port 3006: `360x780` & `1280x800` `overflowX: False`, `externalImgs: 0`.
+
+## 2026-12-03 06:06–06:12 SEAST — Fase 6: projects
+- `21st.dev` check: `spydiecy/cyberpunk-neon-folder` membutuhkan `[Marketplace membership required]` → di-drop, dibuat kartu folder neon orisinal berbasis `<button>` di `components/sections/projects.tsx`.
+- `components/ui/dialog.tsx`: diinstall via `shadcn add dialog` lalu diwarnai ulang ke token `DESIGN.md` (`closeBtnSize: 44px`); overwrite otomatis `button.tsx` di-revert ke versi bertoken.
+- `app/page.tsx`: memasang `ProjectsSection` (3 slot `TODO(user)` saat `SITE_CONTENT.projects` kosong, siap pakai path lokal `public/projects/`).
+- Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna → kosong. Browser `next start` port 3007: 3 kartu proyek tampil, klik membuka Dialog (`Proyek 01 — belum diisi`), `Escape` menutup Dialog.
