@@ -1,7 +1,9 @@
 "use client"
 
+import { AboutSection } from "@/components/sections/about"
 import { HeroSection } from "@/components/sections/hero"
 import { Navbar } from "@/components/sections/navbar"
+import { SkillsSection } from "@/components/sections/skills"
 import { SiteShell } from "@/components/site-shell"
 import { HudLabel } from "@/components/theme/hud"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -15,9 +17,11 @@ export default function HomePage() {
         <Navbar />
         <main>
           <HeroSection />
+          <AboutSection />
+          <SkillsSection />
 
-          {/* Remaining sections stay as clean placeholders until Fase 5–7 */}
-          {SITE_CONTENT.nav.slice(1).map((sec) => (
+          {/* Remaining sections stay as clean placeholders until Fase 6–7 */}
+          {SITE_CONTENT.nav.slice(3).map((sec) => (
             <section
               key={sec.id}
               id={sec.id}
@@ -30,7 +34,7 @@ export default function HomePage() {
                 <CardHeader>
                   <CardTitle>Section {sec.label}</CardTitle>
                   <CardDescription>
-                    Placeholder sementara — akan dibangun pada Fase 5–7.
+                    Placeholder sementara — akan dibangun pada Fase 6–7.
                   </CardDescription>
                 </CardHeader>
                 <div className="mt-4 flex flex-wrap gap-2">

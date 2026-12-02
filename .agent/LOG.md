@@ -56,3 +56,9 @@
 - `components/sections/navbar.tsx`: sticky navbar di dalam `.nkp-dest`, progress bar, scroll-spy, drawer mobile (`44x44` button).
 - `app/page.tsx`: Navbar + HeroSection + placeholder section tersisa.
 - Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna → kosong. Browser `next start` di port 3005: 360x780 (`overflowX: False`, `heroCanvases: 1`, `mobileBtnSize: 44x44`, drawer 5 link) dan 1280x800 (`overflowX: False`, `heroCanvases: 1`, `h1Text: Alfi`). (Catatan: proses `next start` lama masih menempati port 3000 di luar `process_manage`).
+
+## 2026-12-03 05:59–06:05 SEAST — Fase 5: about dan skills
+- `21st.dev` check: `dev.yadhakim/cyberpunk-profile-card` mengembalikan `[Component not found]` → di-drop, dibuat kartu profil orisinal `components/sections/about.tsx`.
+- `components/sections/skills.tsx`: Bento Grid dibangun dengan shadcn `Card` + `Tag` + `lucide-react` (tanpa logo URL luar); menampilkan state `TODO(user)` ketika `SITE_CONTENT.skills` kosong.
+- `app/page.tsx`: memasang `AboutSection` dan `SkillsSection`.
+- Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna → kosong. Browser `next start` port 3006: `360x780` & `1280x800` `overflowX: False`, `externalImgs: 0`.

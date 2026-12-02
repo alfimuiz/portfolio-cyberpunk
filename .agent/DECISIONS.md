@@ -38,3 +38,8 @@ Format: tanggal — keputusan — alasan.
 - **`CyberpunkTerminalHero` di-drop, diganti hero orisinal (`components/sections/hero.tsx`)** — `npx shadcn@latest add "https://21st.dev/r/dhileepkumargm/cyberpunk-terminal-hero?api_key=$API_KEY_21ST"` gagal dengan `[This component is private]` (bukan akun berbayar / akses terbatas). Sesuai aturan bagian 5, dibuat hero terminal orisinal yang membaca langsung `SITE_CONTENT` dan mematuhi token DESIGN.md.
 - **`CyberneticGridShader` di-scope ke `#hero` dan diwarnai ulang ke token** — versi registry bawaan memakai `position: fixed; width: 100vw; height: 100vh` dan warna magenta `vec3(1.0, 0.2, 0.8)` hardcoded; diadaptasi menjadi `absolute inset-0`, uniform warna diambil dari `THEME` (`background`, `primary`, `accent`, `foreground`), dan otomatis fallback ke `.haze-layer` + `.grid-layer` CSS bila WebGL gagal atau `prefers-reduced-motion: reduce`.
 - **`@types/three` ditambahkan ke `devDependencies`** — diperlukan untuk TypeScript strict pada `components/cybernetic-grid-shader.tsx` (`three` sudah diizinkan di bagian 2).
+
+## 2026-12-03 — Fase 5
+
+- **`Cyberpunk Profile Card` di-drop, diganti kartu profil orisinal (`components/sections/about.tsx`)** — `npx shadcn@latest add "https://21st.dev/r/dev.yadhakim/cyberpunk-profile-card?api_key=$API_KEY_21ST"` gagal dengan `[Component not found]`; dibuat komponen orisinal yang membaca `SITE_CONTENT.identity` dan menampilkan `"belum diisi"` / `TODO(user)` untuk field kosong.
+- **`SkillsSection` dibangun sebagai Bento Grid dari shadcn `Card` + `Tag` + `lucide-react` (`components/sections/skills.tsx`)** — tidak memuat gambar logo dari URL eksternal sesuai DESIGN.md, dan menampilkan state kosong `TODO(user)` ketika `SITE_CONTENT.skills` masih kosong.

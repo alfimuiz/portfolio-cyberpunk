@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 4 — Navbar, Hero, dan latar (selesai)
-- **Waktu update terakhir:** 2026-12-03 05:57 SEAST
+- **Fase aktif:** Fase 5 — About dan Skills (selesai)
+- **Waktu update terakhir:** 2026-12-03 06:05 SEAST
 
 ## Checklist per fase
 
@@ -47,6 +47,10 @@
 - [x] Uji `tsc`/`lint`/`build`, grep warna kosong, browser 360px & 1280px (1 canvas, no overflow-x, 44x44 mobile button, 5 drawer link)
 
 ### Fase 5 — About dan Skills
+- [x] Cek `dev.yadhakim/cyberpunk-profile-card` (`[Component not found]` → diganti kartu profil orisinal `components/sections/about.tsx`)
+- [x] Buat `components/sections/skills.tsx` (Bento Grid dari shadcn `Card` + `Tag` + `lucide-react`, tanpa logo URL luar, state `TODO(user)`)
+- [x] Pasang di `app/page.tsx`, `tsc`/`lint`/`build` lolos, grep warna kosong, browser 360px & 1280px lolos (`overflowX: false`, `externalImgs: 0`)
+
 ### Fase 6 — Projects
 ### Fase 7 — Contact, Footer, aksen efek
 ### Fase 8 — QA dan polish
@@ -54,13 +58,12 @@
 
 ## Langkah berikutnya (spesifik)
 
-1. **Fase 5 — About dan Skills:**
-   - Coba install `dev.yadhakim/cyberpunk-profile-card` (P0) via `npx --yes shadcn@latest add "https://21st.dev/r/dev.yadhakim/cyberpunk-profile-card?api_key=$API_KEY_21ST"` (waspadai batas harian ~2/hari atau status private; kalau ditolak, catat dan buat komponen orisinal).
-   - Catat ke `.agent/COMPONENTS.md`, warnai ulang ke token `DESIGN.md`.
-   - Buat `components/sections/about.tsx` (membaca `SITE_CONTENT.identity` — tampilkan "belum diisi" untuk field `TODO(user)`).
-   - Buat `components/sections/skills.tsx` (Bento Grid dari shadcn `Card` + `Tag` + ikon `lucide-react`, membaca `SITE_CONTENT.skills` dengan state kosong `TODO(user)` yang jelas).
-   - Pasang ke `app/page.tsx`, uji `tsc`/`lint`/`build`, grep warna, kontras & responsivitas.
-2. Update STATE + LOG, commit `phase-5: <ringkasan>`, tag `phase-5-done`, lapor, berhenti.
+1. **Fase 6 — Projects:**
+   - Coba install `spydiecy/cyberpunk-neon-folder` (P0) via `npx --yes shadcn@latest add "https://21st.dev/r/spydiecy/cyberpunk-neon-folder?api_key=$API_KEY_21ST"`; bila ditolak/not found/limit, catat dan buat kartu neon folder orisinal.
+   - Install/buat shadcn `Dialog` (`components/ui/dialog.tsx`) untuk detail proyek dengan dukungan keyboard (Tab/Escape) dan sentuh (≥44px).
+   - Buat `components/sections/projects.tsx` membaca `SITE_CONTENT.projects` (tidak hotlink gambar luar; gunakan `public/projects/` bila ada, atau state `TODO(user)` yang jelas jika daftar proyek masih kosong).
+   - Uji `tsc`/`lint`/`build`, grep warna, dan buka-tutup Dialog via keyboard/klik.
+2. Update STATE + LOG, commit `phase-6: <ringkasan>`, tag `phase-6-done`, lapor, berhenti.
 
 ## Status git
 
