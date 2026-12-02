@@ -68,3 +68,10 @@
 - `components/ui/dialog.tsx`: diinstall via `shadcn add dialog` lalu diwarnai ulang ke token `DESIGN.md` (`closeBtnSize: 44px`); overwrite otomatis `button.tsx` di-revert ke versi bertoken.
 - `app/page.tsx`: memasang `ProjectsSection` (3 slot `TODO(user)` saat `SITE_CONTENT.projects` kosong, siap pakai path lokal `public/projects/`).
 - Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna → kosong. Browser `next start` port 3007: 3 kartu proyek tampil, klik membuka Dialog (`Proyek 01 — belum diisi`), `Escape` menutup Dialog.
+
+## 2026-12-03 06:14–06:21 SEAST — Fase 7: contact, footer, aksen efek
+- `components/sections/contact.tsx`: kanal email, GitHub, LinkedIn, CV (tanpa backend); kanal kosong dirender sebagai `Card` `"belum diisi"` agar tidak ada tautan mati (`GitBranch` & `Globe` menggantikan `Github`/`Linkedin` yang tidak tersedia di `lucide-react@^1.86.0`).
+- `components/sections/footer.tsx`: kredit 4 komponen/pustaka + tombol kembali ke atas via `scrollToId("hero")`.
+- `app/globals.css` + `components/sections/hero.tsx`: `.title-glitch-hover` hanya pada `h1` saat `(hover: hover) and (pointer: fine)`, nonaktif saat `prefers-reduced-motion`. `NeoGlitch`/`GlitchCursor` (P2) di-drop.
+- `app/page.tsx`: seluruh section bagian 4 terpasang lengkap.
+- Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna → kosong. Browser `next start` port 3008: `deadLinks: 0`, 4 link kredit footer valid.

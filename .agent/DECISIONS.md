@@ -49,3 +49,8 @@ Format: tanggal — keputusan — alasan.
 - **`Cyberpunk Neon Folder` di-drop, diganti kartu folder neon orisinal (`components/sections/projects.tsx`)** — `npx shadcn@latest add "https://21st.dev/r/spydiecy/cyberpunk-neon-folder?api_key=$API_KEY_21ST"` gagal dengan `[Marketplace membership required]`. Dibuat `ProjectFolderCard` berbasis `<button>` native agar dapat diakses penuh lewat keyboard (Tab/Enter/Space) dan sentuh.
 - **Detail proyek menggunakan shadcn `Dialog` (`components/ui/dialog.tsx`)** — diinstall lewat `npx shadcn@latest add dialog` dan diwarnai ulang ke token `DESIGN.md` (`bg-background/80`, `bg-surface`, `border-primary/40`, `glow-panel`, radius `rounded-md`, tombol tutup `44x44`); perubahan otomatis shadcn pada `components/ui/button.tsx` dikembalikan ke versi bertoken.
 - **3 slot placeholder `TODO(user)` saat `SITE_CONTENT.projects` kosong** — memenuhi syarat tampilan minimal 3 proyek yang dapat dibuka tanpa mengarang data fiktif. Gambar proyek memakai `next/image` khusus path lokal `/projects/...` (tanpa hotlink).
+
+## 2026-12-03 — Fase 7
+
+- **Contact tanpa backend & tanpa tautan mati (`components/sections/contact.tsx`)** — ketika `email`, `github`, `linkedin`, atau `cvUrl` masih kosong (`TODO(user)`), dirender sebagai `Card` non-tautan bertanda `"belum diisi"` (bukan `href="#"`). Ikon `Github`/`Linkedin` tidak ada di `lucide-react@^1.86.0`, diganti `GitBranch` & `Globe`.
+- **Aksen glitch khusus judul utama (`app/globals.css` `.title-glitch-hover`)** — `NeoGlitch` dan `GlitchCursor` (P2) di-drop agar tidak menambah bobot/mengganggu keterbacaan; sebagai gantinya judul `h1` hero memakai keyframe CSS ringan `@media (hover: hover) and (pointer: fine)` (nonaktif di sentuh dan `prefers-reduced-motion: reduce`).

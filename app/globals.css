@@ -213,9 +213,42 @@
   background-size: 48px 48px;
 }
 
+/* Subtle optional glitch accent for the main hero heading only:
+ * disabled on touch devices (`hover: none` / `pointer: coarse`) and under
+ * `prefers-reduced-motion: reduce`.
+ */
+@keyframes hud-title-glitch {
+  0%, 92%, 100% {
+    text-shadow: 0 0 18px color-mix(in srgb, var(--primary) 55%, transparent);
+    transform: translateX(0);
+  }
+  94% {
+    text-shadow:
+      -2px 0 var(--accent),
+      2px 0 var(--primary);
+    transform: translateX(1px);
+  }
+  96% {
+    text-shadow:
+      2px 0 var(--accent),
+      -1px 0 var(--primary);
+    transform: translateX(-1px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .title-glitch-hover:hover {
+    animation: hud-title-glitch 2.8s steps(1, end) infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .title-glitch-hover:hover {
+    animation: none;
   }
 
   *,

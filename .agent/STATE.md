@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 6 — Projects (selesai)
-- **Waktu update terakhir:** 2026-12-03 06:12 SEAST
+- **Fase aktif:** Fase 7 — Contact, Footer, aksen efek (selesai)
+- **Waktu update terakhir:** 2026-12-03 06:21 SEAST
 
 ## Checklist per fase
 
@@ -58,17 +58,22 @@
 - [x] Pasang di `app/page.tsx`, `tsc`/`lint`/`build` lolos, grep warna kosong, browser uji 3 kartu + buka Dialog + tutup Escape
 
 ### Fase 7 — Contact, Footer, aksen efek
+- [x] `components/sections/contact.tsx` (email, GitHub, LinkedIn, CV; tanpa backend, tanpa `href="#"` mati, state `TODO(user)`)
+- [x] `components/sections/footer.tsx` (kredit lengkap komponen & author + tombol kembali ke atas)
+- [x] Aksen glitch `.title-glitch-hover` hanya pada `h1` hero, nonaktif di perangkat sentuh & `prefers-reduced-motion` (`NeoGlitch`/`GlitchCursor` di-drop)
+- [x] `app/page.tsx` lengkap seluruh section (Preloader → Navbar → Hero → About → Skills → Projects → Contact → Footer)
+
 ### Fase 8 — QA dan polish
 ### Fase 9 — Dokumentasi dan serah terima
 
 ## Langkah berikutnya (spesifik)
 
-1. **Fase 7 — Contact, Footer, aksen efek:**
-   - Buat `components/sections/contact.tsx` (tautan email, GitHub, LinkedIn, CV dari `SITE_CONTENT.contact`; tanpa backend/form; tampilkan `"belum diisi"` / `TODO(user)` yang jelas untuk tautan yang masih kosong).
-   - Buat `components/sections/footer.tsx` berisi kredit lengkap author & URL komponen (`Neon Katakana Preloader` @kedhareswer, `Cybernetic Grid shader` @dhileepkumargm, `shadcn/ui`, `lucide-react`).
-   - Pertimbangkan `NeoGlitch` / `GlitchCursor` (P2): hanya untuk judul utama / opsional, nonaktif di layar sentuh `(pointer: coarse)` dan saat `prefers-reduced-motion: reduce`; cek apakah masih relevan atau cukup efek glitch ringan CSS/canvas yang sudah ada agar tetap ringan.
-   - Pasang ke `app/page.tsx` menggantikan placeholder terakhir; uji `tsc`/`lint`/`build`, grep warna, cek tautan mati & keterbacaan.
-2. Update STATE + LOG, commit `phase-7: <ringkasan>`, tag `phase-7-done`, lapor, berhenti.
+1. **Fase 8 — QA dan polish:**
+   - Jalankan `npm run lint`, `npx tsc --noEmit`, `npm run build`.
+   - Uji responsif di lebar `360`, `768`, `1280`, `1920` (overflow-x, target sentuh ≥44px, layout, kontras).
+   - Cek grep warna hex/rgb/oklch/Tailwind di luar token, kepatuhan Do & Don't di `DESIGN.md`, fokus keyboard, `prefers-reduced-motion`, dan metadata (`title`, `description`, Open Graph, `favicon`).
+   - Jalankan Lighthouse jika tersedia di mesin; jika tidak tersedia, laporkan jujur `"tidak diuji"`.
+2. Update STATE + LOG, commit `phase-8: <ringkasan>`, tag `phase-8-done`, lapor, berhenti.
 
 ## Status git
 

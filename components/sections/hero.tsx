@@ -42,7 +42,7 @@ export function HeroSection() {
             </span>
           </div>
 
-          <h1 className="font-heading text-[clamp(2.25rem,7vw,3.5rem)] font-bold leading-[1.05] tracking-[0.02em] text-foreground glow-primary">
+          <h1 className="title-glitch-hover font-heading text-[clamp(2.25rem,7vw,3.5rem)] font-bold leading-[1.05] tracking-[0.02em] text-foreground glow-primary">
             {identity.nickname}
           </h1>
 
