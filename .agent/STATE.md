@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 8 — QA dan polish (selesai)
-- **Waktu update terakhir:** 2026-12-03 06:28 SEAST
+- **Fase aktif:** Fase 9 — Dokumentasi dan serah terima (selesai)
+- **Waktu update terakhir:** 2026-12-03 06:32 SEAST
 
 ## Checklist per fase
 
@@ -72,13 +72,14 @@
 - [x] Lighthouse / Playwright: tidak terpasang di mesin (dilaporkan apa adanya: "tidak diuji")
 
 ### Fase 9 — Dokumentasi dan serah terima
+- [x] `README.md` ditulis (cara jalan, struktur folder, panduan edit `content/site-content.ts` & daftar `TODO(user)`, kredit komponen & lisensi, batasan diketahui)
+- [x] Memori `.agent/STATE.md` dan `.agent/LOG.md` diperbarui; siap serah terima (tanpa `git push` / deploy)
 
 ## Langkah berikutnya (spesifik)
 
-1. **Fase 9 — Dokumentasi dan serah terima:**
-   - Tulis `README.md` di root proyek: cara menjalankan (`npm install`, `npm run dev`, `npm run build`), struktur folder, cara mengedit `content/site-content.ts` (termasuk daftar `TODO(user)` yang belum diisi), daftar komponen beserta lisensi dan kredit, serta batasan yang diketahui (Lighthouse tidak dijalankan, port 3000 dari proses lama di luar sesi, komponen 21st.dev yang private/marketplace).
-   - Jangan `git push` atau deploy kecuali user meminta.
-2. Update STATE + LOG, commit `phase-9: <ringkasan>`, tag `phase-9-done`, kirim laporan akhir.
+Proyek selesai sampai Fase 9. Langkah opsional pemilik proyek:
+1. Isi data `TODO(user)` di `content/site-content.ts` dan tambahkan gambar lokal proyek di `public/projects/`.
+2. Jalankan `npx tsc --noEmit && npm run lint && npm run build`, lalu deploy ke **Vercel** bila sudah siap.
 
 ## Status git
 

@@ -82,3 +82,7 @@
 - Browser QA `next start` port 3009 pada `360`, `768`, `1280`, `1920`: `overflowX: False`, `smallTargets: []`, `pWithGlow: 0`, `bigRadii: 0`, `heroCanvases: 1` (`0` pada `prefers-reduced-motion`), `errs: []`.
 - Metadata: `lang="id"`, `title`, `description`, `og:title`, `og:description`, `app/favicon.ico` terverifikasi.
 - Lighthouse / Playwright: tidak tersedia di mesin → `"tidak diuji"`.
+
+## 2026-12-03 06:30–06:32 SEAST — Fase 9: dokumentasi dan serah terima
+- Menulis `README.md` lengkap (cara jalan, struktur folder, panduan `content/site-content.ts` + daftar `TODO(user)`, kredit komponen & lisensi, batasan diketahui).
+- Memperbarui `.agent/STATE.md` dan `.agent/LOG.md`, commit `phase-9`, tag `phase-9-done`. Tanpa `git push` atau deploy.
