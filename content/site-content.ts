@@ -152,6 +152,7 @@ export const SITE_CONTENT: SiteContent = {
       description:
         "Dibangun untuk mata kuliah portofolio menggunakan Next.js App Router, TypeScript strict, Tailwind CSS v4, shadcn/ui, preloader Neon Katakana, serta latar shader Three.js yang patuh pada aksesibilitas dan prefers-reduced-motion.",
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "shadcn/ui"],
+      repoUrl: "https://github.com/alfimuiz/portfolio-cyberpunk",
     },
     {
       id: "simmagang-diskominfo",
