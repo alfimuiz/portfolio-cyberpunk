@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpRight, FileText, GitBranch, Globe, Mail } from "lucide-react"
+import { ArrowUpRight, FileText, GitBranch, Globe, Mail, Phone } from "lucide-react"
 import { HudLabel } from "@/components/theme/hud"
 import { Card } from "@/components/ui/card"
 import { Tag } from "@/components/ui/tag"
@@ -24,6 +24,10 @@ interface ContactChannel {
 export function ContactSection() {
   const { contact } = SITE_CONTENT
 
+  const normalizedPhone = contact.phone
+    ? contact.phone.replace(/^0/, "+62").replace(/[^+\d]/g, "")
+    : ""
+
   const channels: ContactChannel[] = [
     {
       id: "email",
@@ -31,6 +35,13 @@ export function ContactSection() {
       href: contact.email ? `mailto:${contact.email}` : "",
       display: contact.email || "belum diisi",
       icon: Mail,
+    },
+    {
+      id: "phone",
+      label: "Telepon / WhatsApp",
+      href: normalizedPhone ? `tel:${normalizedPhone}` : "",
+      display: contact.phone || "belum diisi",
+      icon: Phone,
     },
     {
       id: "github",
@@ -74,7 +85,7 @@ export function ContactSection() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {channels.map((ch) => {
           const Icon = ch.icon
           const configured = ch.href.trim().length > 0

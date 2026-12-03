@@ -58,6 +58,8 @@ export interface SiteContent {
   contact: {
     /** TODO(user): email */
     email: string
+    /** Phone / WhatsApp number */
+    phone?: string
     /** TODO(user): GitHub URL */
     github: string
     /** TODO(user): LinkedIn URL */
@@ -96,30 +98,35 @@ export const SITE_CONTENT: SiteContent = {
   ],
   skills: [
     {
-      id: "frontend",
-      label: "Frontend & UI",
+      id: "languages-web",
+      label: "Pemrograman & Web",
       items: [
-        { name: "Next.js (App Router)" },
-        { name: "React" },
-        { name: "TypeScript" },
+        { name: "TypeScript / JavaScript" },
+        { name: "PHP" },
+        { name: "Python" },
+        { name: "HTML5 & CSS3" },
+        { name: "Next.js & React" },
         { name: "Tailwind CSS" },
-        { name: "shadcn/ui" },
       ],
     },
     {
-      id: "graphics",
-      label: "Grafis & Interaksi",
+      id: "data-backend",
+      label: "Basis Data & Sistem",
+      items: [
+        { name: "SQL / MySQL" },
+        { name: "REST API" },
+        { name: "Struktur Data & Algoritma" },
+        { name: "Pemrograman Berorientasi Objek" },
+        { name: "Sistem Operasi & Linux" },
+      ],
+    },
+    {
+      id: "graphics-tools",
+      label: "Grafis & Perkakas",
       items: [
         { name: "Three.js / WebGL" },
-        { name: "HTML5 Canvas" },
-        { name: "CSS Animations" },
-      ],
-    },
-    {
-      id: "workflow",
-      label: "Alur Kerja & Perkakas",
-      items: [
-        { name: "Git" },
+        { name: "shadcn/ui" },
+        { name: "Git & GitHub" },
         { name: "Node.js & npm" },
         { name: "ESLint & TypeScript Strict" },
       ],
@@ -136,28 +143,31 @@ export const SITE_CONTENT: SiteContent = {
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "shadcn/ui"],
     },
     {
-      id: "slot-02",
-      title: "Proyek 02 — belum diisi",
-      summary: "Slot proyek kedua (TODO(user): tambahkan proyek akademik atau magang).",
+      id: "uts-pemrograman",
+      title: "Alfimuiz_231730001 — Projek UTS Pemrograman",
+      summary:
+        "Projek UTS Pemrograman berbasis PHP dari repositori GitHub pribadi.",
       description:
-        "Slot ini menunggu detail proyek kedua dari pemilik (judul, deskripsi, stack, tautan repo/demo, serta konfirmasi jika ingin memasukkan proyek seperti SIMMAGANG).",
-      stack: ["TODO(user)"],
-      pending: true,
+        "Repositori tugas Ujian Tengah Semester mata kuliah Pemrograman yang diimplementasikan menggunakan PHP dan dipublikasikan di GitHub.",
+      stack: ["PHP", "Web"],
+      repoUrl: "https://github.com/alfimuiz/Alfimuiz_231730001",
     },
     {
-      id: "slot-03",
-      title: "Proyek 03 — belum diisi",
-      summary: "Slot proyek ketiga (TODO(user): tambahkan proyek akademik atau pribadi).",
+      id: "business-profile-alfimuiz",
+      title: "Business Profile (alfimuiz)",
+      summary:
+        "Repositori profil bisnis di GitHub pribadi alfimuiz.",
       description:
-        "Slot ini menunggu detail proyek ketiga dari pemilik. Tidak ada proyek atau metrik karangan yang ditampilkan.",
-      stack: ["TODO(user)"],
-      pending: true,
+        "Repositori GitHub `business-profile-alfimuiz` yang memuat pengembangan halaman profil bisnis.",
+      stack: ["GitHub", "Web"],
+      repoUrl: "https://github.com/alfimuiz/business-profile-alfimuiz",
     },
   ],
   contact: {
     email: "alfimuiz5@gmail.com",
-    github: "", // TODO(user): GitHub URL
-    linkedin: "", // TODO(user): LinkedIn URL
+    phone: "083107643110",
+    github: "https://github.com/alfimuiz",
+    linkedin: "https://www.linkedin.com/in/alfi-muiz",
     cvUrl: "", // TODO(user): link/file CV
     hostingTarget: "Vercel",
   },
