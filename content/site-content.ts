@@ -154,6 +154,26 @@ export const SITE_CONTENT: SiteContent = {
       stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "shadcn/ui"],
     },
     {
+      id: "simmagang-diskominfo",
+      title: "SIMMAGANG Diskominfo",
+      summary:
+        "Sistem Informasi Magang Diskominfo berbasis Laravel Blade dari repositori GitHub pribadi.",
+      description:
+        "Aplikasi web Sistem Informasi Magang untuk Diskominfo pada repositori `simmagang-diskominfo` menggunakan template Blade dan PHP.",
+      stack: ["Laravel", "Blade", "PHP"],
+      repoUrl: "https://github.com/alfimuiz/simmagang-diskominfo",
+    },
+    {
+      id: "prototype-simmagang-diskominfo",
+      title: "Prototype SIMMAGANG Diskominfo",
+      summary:
+        "Purwarupa awal Sistem Informasi Magang Diskominfo berbasis PHP.",
+      description:
+        "Repositori purwarupa (`prototype-simmagang-diskominfo`) yang menjadi fondasi pengembangan sistem informasi magang menggunakan PHP.",
+      stack: ["PHP", "Web"],
+      repoUrl: "https://github.com/alfimuiz/prototype-simmagang-diskominfo",
+    },
+    {
       id: "uts-pemrograman",
       title: "Alfimuiz_231730001 — Projek UTS Pemrograman",
       summary:
