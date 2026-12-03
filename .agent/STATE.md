@@ -1,7 +1,7 @@
 # STATE
 
-- **Fase aktif:** Fase 7 — Contact, Footer, aksen efek (selesai)
-- **Waktu update terakhir:** 2026-12-03 06:21 SEAST
+- **Fase aktif:** Fase 8 — QA dan polish (selesai)
+- **Waktu update terakhir:** 2026-12-03 06:28 SEAST
 
 ## Checklist per fase
 
@@ -64,16 +64,21 @@
 - [x] `app/page.tsx` lengkap seluruh section (Preloader → Navbar → Hero → About → Skills → Projects → Contact → Footer)
 
 ### Fase 8 — QA dan polish
+- [x] `npm run lint`, `npx tsc --noEmit`, `npm run build` lolos (0 error/warning)
+- [x] Grep warna hex/rgb/oklch/Tailwind di luar token & preloader referensi → kosong; cek secret → bersih
+- [x] Kontras WCAG: `foreground` 17.85:1, `muted` 9.26:1, `primary` 10.55:1, `accent` 5.51:1 (semua ≥4.5:1)
+- [x] Browser QA lebar `360`, `768`, `1280`, `1920`: `overflowX: false`, `smallTargets: []` (semua ≥44px), `pWithGlow: 0`, `bigRadii: 0`, `heroCanvases: 1` (0 saat `prefers-reduced-motion`), `errs: []`
+- [x] Metadata (`lang="id"`, `title`, `description`, Open Graph, `app/favicon.ico`) terverifikasi
+- [x] Lighthouse / Playwright: tidak terpasang di mesin (dilaporkan apa adanya: "tidak diuji")
+
 ### Fase 9 — Dokumentasi dan serah terima
 
 ## Langkah berikutnya (spesifik)
 
-1. **Fase 8 — QA dan polish:**
-   - Jalankan `npm run lint`, `npx tsc --noEmit`, `npm run build`.
-   - Uji responsif di lebar `360`, `768`, `1280`, `1920` (overflow-x, target sentuh ≥44px, layout, kontras).
-   - Cek grep warna hex/rgb/oklch/Tailwind di luar token, kepatuhan Do & Don't di `DESIGN.md`, fokus keyboard, `prefers-reduced-motion`, dan metadata (`title`, `description`, Open Graph, `favicon`).
-   - Jalankan Lighthouse jika tersedia di mesin; jika tidak tersedia, laporkan jujur `"tidak diuji"`.
-2. Update STATE + LOG, commit `phase-8: <ringkasan>`, tag `phase-8-done`, lapor, berhenti.
+1. **Fase 9 — Dokumentasi dan serah terima:**
+   - Tulis `README.md` di root proyek: cara menjalankan (`npm install`, `npm run dev`, `npm run build`), struktur folder, cara mengedit `content/site-content.ts` (termasuk daftar `TODO(user)` yang belum diisi), daftar komponen beserta lisensi dan kredit, serta batasan yang diketahui (Lighthouse tidak dijalankan, port 3000 dari proses lama di luar sesi, komponen 21st.dev yang private/marketplace).
+   - Jangan `git push` atau deploy kecuali user meminta.
+2. Update STATE + LOG, commit `phase-9: <ringkasan>`, tag `phase-9-done`, kirim laporan akhir.
 
 ## Status git
 

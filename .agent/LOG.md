@@ -75,3 +75,10 @@
 - `app/globals.css` + `components/sections/hero.tsx`: `.title-glitch-hover` hanya pada `h1` saat `(hover: hover) and (pointer: fine)`, nonaktif saat `prefers-reduced-motion`. `NeoGlitch`/`GlitchCursor` (P2) di-drop.
 - `app/page.tsx`: seluruh section bagian 4 terpasang lengkap.
 - Verifikasi: `tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna → kosong. Browser `next start` port 3008: `deadLinks: 0`, 4 link kredit footer valid.
+
+## 2026-12-03 06:23–06:28 SEAST — Fase 8: QA dan polish
+- Build & static: `npx tsc --noEmit` ✓, `npm run lint` ✓, `npm run build` ✓, grep warna di luar token & preloader → kosong, `git grep API_KEY_21ST` di file ter-track → bersih.
+- Kontras WCAG: `foreground` 17.85:1, `muted` 9.26:1, `primary` 10.55:1, `accent` 5.51:1 vs `#040306` (semua ≥ 4.5:1).
+- Browser QA `next start` port 3009 pada `360`, `768`, `1280`, `1920`: `overflowX: False`, `smallTargets: []`, `pWithGlow: 0`, `bigRadii: 0`, `heroCanvases: 1` (`0` pada `prefers-reduced-motion`), `errs: []`.
+- Metadata: `lang="id"`, `title`, `description`, `og:title`, `og:description`, `app/favicon.ico` terverifikasi.
+- Lighthouse / Playwright: tidak tersedia di mesin → `"tidak diuji"`.
