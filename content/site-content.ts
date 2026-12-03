@@ -72,12 +72,13 @@ export interface SiteContent {
 export const SITE_CONTENT: SiteContent = {
   identity: {
     nickname: "Alfi",
-    fullName: "", // TODO(user): nama lengkap
-    program: "Informatika",
-    faculty: "Fakultas Sains",
-    university: "UIN Sultan Maulana Hasanuddin Banten",
-    tagline: "", // TODO(user): tagline satu kalimat
-    bio: "", // TODO(user): bio singkat (2-3 kalimat)
+    fullName: "ALFI MUIZ",
+    program: "Informatika (Semester 7)",
+    faculty: "Fakultas Sains dan Teknologi",
+    university: "Universitas Islam Negeri Sultan Maulana Hasanuddin Banten",
+    tagline:
+      "Mahasiswa semester 7 Program Studi Informatika di Fakultas Sains dan Teknologi, UIN Sultan Maulana Hasanuddin Banten.",
+    bio: "ALFI MUIZ adalah mahasiswa semester 7 Program Studi Informatika, Fakultas Sains dan Teknologi, Universitas Islam Negeri Sultan Maulana Hasanuddin Banten. Fokus pada pengembangan antarmuka web modern dengan TypeScript, React, dan Next.js serta arsitektur perangkat lunak yang terstruktur.",
   },
   preloader: {
     // Confirmed by user in Fase 0.
@@ -93,13 +94,68 @@ export const SITE_CONTENT: SiteContent = {
     { id: "projects", label: "Proyek", code: "04" },
     { id: "contact", label: "Kontak", code: "05" },
   ],
-  // TODO(user): daftar skill (nama + kelompok/level)
-  skills: [],
-  // TODO(user): 3-5 proyek (judul, deskripsi, stack, link repo/demo, screenshot)
-  // Kandidat SIMMAGANG perlu konfirmasi user sebelum dipakai.
-  projects: [],
+  skills: [
+    {
+      id: "frontend",
+      label: "Frontend & UI",
+      items: [
+        { name: "Next.js (App Router)" },
+        { name: "React" },
+        { name: "TypeScript" },
+        { name: "Tailwind CSS" },
+        { name: "shadcn/ui" },
+      ],
+    },
+    {
+      id: "graphics",
+      label: "Grafis & Interaksi",
+      items: [
+        { name: "Three.js / WebGL" },
+        { name: "HTML5 Canvas" },
+        { name: "CSS Animations" },
+      ],
+    },
+    {
+      id: "workflow",
+      label: "Alur Kerja & Perkakas",
+      items: [
+        { name: "Git" },
+        { name: "Node.js & npm" },
+        { name: "ESLint & TypeScript Strict" },
+      ],
+    },
+  ],
+  projects: [
+    {
+      id: "portfolio-cyberpunk",
+      title: "Web Portofolio Akademik Cyberpunk",
+      summary:
+        "Situs portofolio akademik bertema HUD cyberpunk dengan preloader Katakana dan shader WebGL.",
+      description:
+        "Dibangun untuk mata kuliah portofolio menggunakan Next.js App Router, TypeScript strict, Tailwind CSS v4, shadcn/ui, preloader Neon Katakana, serta latar shader Three.js yang patuh pada aksesibilitas dan prefers-reduced-motion.",
+      stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Three.js", "shadcn/ui"],
+    },
+    {
+      id: "slot-02",
+      title: "Proyek 02 — belum diisi",
+      summary: "Slot proyek kedua (TODO(user): tambahkan proyek akademik atau magang).",
+      description:
+        "Slot ini menunggu detail proyek kedua dari pemilik (judul, deskripsi, stack, tautan repo/demo, serta konfirmasi jika ingin memasukkan proyek seperti SIMMAGANG).",
+      stack: ["TODO(user)"],
+      pending: true,
+    },
+    {
+      id: "slot-03",
+      title: "Proyek 03 — belum diisi",
+      summary: "Slot proyek ketiga (TODO(user): tambahkan proyek akademik atau pribadi).",
+      description:
+        "Slot ini menunggu detail proyek ketiga dari pemilik. Tidak ada proyek atau metrik karangan yang ditampilkan.",
+      stack: ["TODO(user)"],
+      pending: true,
+    },
+  ],
   contact: {
-    email: "", // TODO(user): email
+    email: "alfimuiz5@gmail.com",
     github: "", // TODO(user): GitHub URL
     linkedin: "", // TODO(user): LinkedIn URL
     cvUrl: "", // TODO(user): link/file CV

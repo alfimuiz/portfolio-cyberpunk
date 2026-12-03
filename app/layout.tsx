@@ -4,15 +4,15 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Portofolio — Alfi",
-    template: "%s | Portofolio Alfi",
+    default: "Portofolio — ALFI MUIZ",
+    template: "%s | Portofolio ALFI MUIZ",
   },
   description:
-    "Web portofolio mahasiswa Informatika, Fakultas Sains, UIN Sultan Maulana Hasanuddin Banten.",
+    "Web portofolio akademik ALFI MUIZ, mahasiswa semester 7 Program Studi Informatika, Fakultas Sains dan Teknologi, UIN Sultan Maulana Hasanuddin Banten.",
   openGraph: {
-    title: "Portofolio — Alfi",
+    title: "Portofolio — ALFI MUIZ",
     description:
-      "Web portofolio mahasiswa Informatika, Fakultas Sains, UIN Sultan Maulana Hasanuddin Banten.",
+      "Web portofolio akademik ALFI MUIZ, mahasiswa semester 7 Program Studi Informatika, Fakultas Sains dan Teknologi, UIN Sultan Maulana Hasanuddin Banten.",
     locale: "id_ID",
     type: "website",
   },

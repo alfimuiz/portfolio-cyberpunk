@@ -9,13 +9,12 @@
 
 ## TODO(user) — masih menunggu
 
-- [ ] Nama panggilan + nama lengkap
-- [ ] Tagline satu kalimat
-- [ ] Bio singkat (2–3 kalimat)
-- [ ] 3–5 proyek: judul, deskripsi, stack, link repo/demo, screenshot — termasuk konfirmasi apakah **SIMMAGANG** (Sistem Informasi Magang) dipakai
-- [ ] Daftar skill (nama + kelompok/level)
-- [ ] Kontak: email, GitHub, LinkedIn
-- [ ] Link CV (file lokal di `public/` atau URL)
+- [x] Nama panggilan + nama lengkap (`ALFI MUIZ`), prodi (`Informatika (Semester 7)`), fakultas (`Fakultas Sains dan Teknologi`), universitas (`Universitas Islam Negeri Sultan Maulana Hasanuddin Banten`)
+- [x] Tagline & bio singkat (disesuaikan dari data akademik user)
+- [x] Daftar skill (stack nyata yang dipakai di proyek) & Proyek 01 (`Web Portofolio Akademik Cyberpunk`)
+- [ ] Proyek 02–03+: menunggu proyek tambahan / konfirmasi `SIMMAGANG` + screenshot lokal `public/projects/`
+- [x] Kontak email (`alfimuiz5@gmail.com`)
+- [ ] Kontak GitHub URL, LinkedIn URL, dan CV (`public/cv.pdf` / URL) — masih kosong agar tidak mengarang tautan
 
 **Perilaku sampai data masuk:** teks placeholder di `content/site-content.ts` ditandai `TODO(user)` per item dan terdaftar di sini. Tidak ada lorem ipsum dan tidak ada data karangan (nama orang, email, repo, URL proyek) — string data yang belum ada dibiarkan kosong dan ditampilkan sebagai "belum diisi" di UI, bukan diisi tebakan.
 
