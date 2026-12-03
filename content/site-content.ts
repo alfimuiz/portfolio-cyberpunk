@@ -121,6 +121,17 @@ export const SITE_CONTENT: SiteContent = {
       ],
     },
     {
+      id: "ai-data",
+      label: "Kecerdasan Buatan (AI)",
+      items: [
+        { name: "Machine Learning Dasar" },
+        { name: "Prompt Engineering & LLM" },
+        { name: "Integrasi AI API" },
+        { name: "Python untuk Data & AI" },
+        { name: "NLP & Computer Vision Dasar" },
+      ],
+    },
+    {
       id: "graphics-tools",
       label: "Grafis & Perkakas",
       items: [
